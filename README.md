@@ -9,6 +9,10 @@ It's an installable PWA built with React and TypeScript. It works offline and ke
 **▶ Try it: [aisle-shopping-list.vercel.app](https://aisle-shopping-list.vercel.app/)**
 
 <p align="center">
+  <img src="docs/screenshots/demo.gif" width="480" alt="Demo: typing products, which sort into aisles, then ticking them off until the list is done">
+</p>
+
+<p align="center">
   <img src="docs/screenshots/overview.png" width="260" alt="Overview: progress card at 40% and the first aisle">
   &nbsp;
   <img src="docs/screenshots/aisles.png" width="260" alt="Products grouped into aisles, ticked ones struck through">

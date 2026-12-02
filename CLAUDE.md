@@ -129,6 +129,15 @@ The look follows a reference UI the user supplied: stacked pastel cards inside a
 - **Confetti:** `confetti()` fires only when every item becomes ticked.
 - **Rules followed:** animate only transform and opacity, under ~300 ms, using `--ease-out` and `--ease-in-out`. Hover styles sit inside `@media (hover: hover) and (pointer: fine)`. With `prefers-reduced-motion`, the app uses fades only, with no movement and no confetti.
 
+## LinkedIn post assets
+
+`linkedin/` holds a Polish LinkedIn post (`post.md`), a 4:5 still (`linkedin-screenshot.png`, 1800×2250) and a looping demo GIF (`linkedin-demo.gif`, 900×1125, ~1.3 MB). The folder is listed in `.git/info/exclude`, so it stays local and never reaches the public repo.
+
+- **Layout:** a periwinkle 4:5 stage with Polish copy on the left and the app in a 430×932 phone frame (an iframe) on the right. 4:5 is the tallest ratio LinkedIn shows uncropped in the feed.
+- **Regenerating:** `linkedin/record.js <outDir> [still|gif|both]` needs `npm run preview` running, global Playwright (`NODE_PATH`), and `gifenc` + `pngjs` installed next to the script (Python and ffmpeg aren't available). It serves the stage at `/__stage` via `page.route` on the app's own origin, so the iframe shares the seeded localStorage. Service workers are blocked so they don't hijack that route.
+- **GIF encoding:** CDP screencast frames are resampled to 20 fps and given one global 255-colour palette. Unchanged pixels become transparent, which keeps the file small.
+- **Demo flow:** type `2 milk, bread, apples, orange juice` → tap the Eggs chip → tick everything (confetti) → `#clearDone`. That ends back on the empty list, so the loop is seamless. Target the remove button by `#clearDone`, because the header menu also contains "Remove ticked items".
+
 ## Known issues
 
 - `npm audit` reports 4 moderate issues in `glob`/`minimatch` via `workbox-build`. They're build-time only and nothing ships to the browser. The suggested fix downgrades vite-plugin-pwa, so it was left alone.
